@@ -1,0 +1,844 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080708">
+
+<title>STAR STUDIO — Video Editing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #080708;
+    --dark: #100d0f;
+    --wine: #481b2b;
+    --silver: #c7c0bb;
+    --muted: #888084;
+    --white: #f4f0ed;
+    --line: rgba(205,195,190,.16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: var(--wine);
+    color: white;
+}
+
+/* GRAIN */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+/* NAVIGATION */
+
+nav {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    position: absolute;
+    top: 0;
+    z-index: 5;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    letter-spacing: 5px;
+    color: var(--silver);
+}
+
+.logo span {
+    color: #79505d;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 95vh;
+    padding: 150px 8% 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(72,27,43,.19), transparent 70%);
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.hero-star {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 95px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--silver);
+    text-shadow: 0 0 35px rgba(190,175,165,.3);
+    animation: starGlow 5s infinite alternate;
+}
+
+@keyframes starGlow {
+    from { opacity: .7; }
+    to { opacity: 1; text-shadow: 0 0 45px rgba(190,175,165,.45); }
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(65px, 12vw, 145px);
+    font-weight: 500;
+    letter-spacing: -4px;
+    line-height: .85;
+    background: linear-gradient(110deg, #827b77, #f2e9df, #8d8580);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-subtitle {
+    margin-top: 24px;
+    font-size: 12px;
+    letter-spacing: 9px;
+    color: var(--silver);
+    text-transform: uppercase;
+}
+
+.hero-description {
+    max-width: 470px;
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    font-weight: 300;
+}
+
+.hero-button {
+    margin-top: 38px;
+    padding: 14px 32px;
+    border: 1px solid rgba(200,190,185,.45);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: var(--wine);
+    border-color: var(--wine);
+}
+
+.hero-line {
+    width: 1px;
+    height: 65px;
+    background: linear-gradient(transparent, var(--silver), transparent);
+    margin-top: 55px;
+}
+
+/* GENERAL */
+
+section {
+    padding: 110px 8%;
+}
+
+.section-label {
+    color: #9b7180;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 70px);
+    font-weight: 400;
+    color: var(--silver);
+}
+
+.section-description {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 480px;
+    margin-top: 15px;
+}
+
+/* ABOUT */
+
+.about {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(120deg, #100d0f, #090809);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 180px;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(190,180,175,.5);
+    position: relative;
+}
+
+.about-symbol::after {
+    content: "✦";
+    position: absolute;
+    font-size: 38px;
+    color: #805363;
+    top: 18%;
+    right: 20%;
+}
+
+/* PORTFOLIO */
+
+.portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 55px;
+}
+
+.portfolio-count {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--muted);
+    font-size: 22px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.video-card {
+    cursor: pointer;
+}
+
+.video-frame {
+    position: relative;
+    overflow: hidden;
+    background: #171315;
+    border: 1px solid var(--line);
+    aspect-ratio: 9 / 16;
+}
+
+.video-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s;
+}
+
+.video-card:hover video {
+    transform: scale(1.04);
+}
+
+.play-indicator {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    color: white;
+    font-size: 13px;
+    background: rgba(0,0,0,.3);
+    pointer-events: none;
+    transition: .3s;
+}
+
+.video-card:hover .play-indicator {
+    background: var(--wine);
+}
+
+.video-card.playing .play-indicator {
+    opacity: 0;
+}
+
+.video-info {
+    padding: 18px 2px;
+}
+
+.video-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 500;
+    color: var(--silver);
+}
+
+.video-info p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 6px;
+}
+
+/* SERVICES */
+
+.services {
+    background: #100d0f;
+    border-top: 1px solid var(--line);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 55px;
+    border-top: 1px solid var(--line);
+}
+
+.service {
+    padding: 35px 30px 35px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.service:not(:last-child) {
+    border-right: 1px solid var(--line);
+}
+
+.service:not(:first-child) {
+    padding-left: 30px;
+}
+
+.service-number {
+    color: #875466;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+}
+
+.service h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin: 22px 0 12px;
+}
+
+.service p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    padding: 130px 8%;
+    background: radial-gradient(ellipse at center, rgba(72,27,43,.19), transparent 65%);
+}
+
+.contact-star {
+    color: #9a687b;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.contact h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 85px);
+    font-weight: 400;
+    color: var(--silver);
+}
+
+.contact p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 20px auto 35px;
+    line-height: 1.8;
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 16px 38px;
+    background: var(--wine);
+    border: 1px solid #704253;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.contact-button:hover {
+    background: #672b40;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 28px 8%;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: #96697a;
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .about-symbol {
+        min-height: 180px;
+        font-size: 130px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service,
+    .service:not(:first-child) {
+        padding: 28px 0;
+        border-right: none;
+    }
+
+    .portfolio-header {
+        align-items: start;
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 500px) {
+    nav {
+        padding: 22px 6%;
+    }
+
+    .nav-links {
+        gap: 14px;
+        font-size: 9px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero {
+        min-height: 85vh;
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+        letter-spacing: -2px;
+    }
+
+    .hero-subtitle {
+        letter-spacing: 5px;
+        font-size: 10px;
+    }
+
+    section {
+        padding: 80px 6%;
+    }
+
+    .video-grid {
+        gap: 10px;
+    }
+
+    .video-info h3 {
+        font-size: 19px;
+    }
+
+    footer {
+        gap: 15px;
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#" class="logo">STAR<span>.</span></a>
+
+    <div class="nav-links">
+        <a href="#about">Studio</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contato</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+    <div class="hero-star">✦</div>
+
+    <h1>STAR</h1>
+
+    <div class="hero-subtitle">S T U D I O</div>
+
+    <p class="hero-description">
+        Visual storytelling through movement.
+        Transforming ideas into captivating visual experiences
+        through strategic editing and creative direction.
+    </p>
+
+    <a href="#portfolio" class="hero-button">
+        Explore the work &nbsp; ↗
+    </a>
+
+    <div class="hero-line"></div>
+</header>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+    <div class="about-content reveal">
+
+        <div>
+            <div class="section-label">01 — The Studio</div>
+
+            <h2 class="section-title">
+                Beyond the ordinary.
+            </h2>
+
+            <p class="section-description">
+                STAR STUDIO is a creative editing studio focused on
+                transforming long-form content and raw ideas into
+                engaging visual narratives.
+
+                <br><br>
+
+                Every cut has a purpose. Every frame tells a story.
+                Our goal is to create content that captures attention
+                and keeps audiences watching.
+            </p>
+        </div>
+
+        <div class="about-symbol">S</div>
+
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio">
+
+    <div class="portfolio-header reveal">
+        <div>
+            <div class="section-label">02 — Selected Works</div>
+            <h2 class="section-title">The Portfolio.</h2>
+            <p class="section-description">
+                A collection of visual experiments, edits and creative projects.
+            </p>
+        </div>
+
+        <div class="portfolio-count">04 / Works</div>
+    </div>
+
+    <div class="video-grid">
+
+        <!-- VIDEO 01 -->
+        <article class="video-card reveal">
+            <div class="video-frame">
+                <video
+                    src="202609111443%20(1).mp4"
+                    playsinline
+                    preload="metadata"
+                ></video>
+                <div class="play-indicator">▶</div>
+            </div>
+
+            <div class="video-info">
+                <h3>Visual Narrative</h3>
+                <p>Editorial / Short-form</p>
+            </div>
+        </article>
+
+        <!-- VIDEO 02 -->
+        <article class="video-card reveal">
+            <div class="video-frame">
+                <video
+                    src="aether-dev-ad-v2.mp4"
+                    playsinline
+                    preload="metadata"
+                ></video>
+                <div class="play-indicator">▶</div>
+            </div>
+
+            <div class="video-info">
+                <h3>Digital Impact</h3>
+                <p>Advertising / Tech</p>
+            </div>
+        </article>
+
+        <!-- VIDEO 03 -->
+        <article class="video-card reveal">
+            <div class="video-frame">
+                <video
+                    src="202609121553.mp4"
+                    playsinline
+                    preload="metadata"
+                ></video>
+                <div class="play-indicator">▶</div>
+            </div>
+
+            <div class="video-info">
+                <h3>Motion & Mood</h3>
+                <p>Cinematic / Lifestyle</p>
+            </div>
+        </article>
+
+        <!-- VIDEO 04 -->
+        <article class="video-card reveal">
+            <div class="video-frame">
+                <video
+                    src="Creators%20Club%20corte%2043s%20v3.mp4"
+                    playsinline
+                    preload="metadata"
+                ></video>
+                <div class="play-indicator">▶</div>
+            </div>
+
+            <div class="video-info">
+                <h3>Creator Stories</h3>
+                <p>Interview / Social Media</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services">
+    <div class="reveal">
+        <div class="section-label">03 — What We Do</div>
+        <h2 class="section-title">Creative services.</h2>
+        <p class="section-description">
+            Thoughtful editing for creators, brands and digital businesses.
+        </p>
+    </div>
+
+    <div class="service-grid reveal">
+
+        <div class="service">
+            <div class="service-number">01</div>
+            <h3>Short-form Editing</h3>
+            <p>
+                Reels, TikToks and YouTube Shorts designed
+                for engagement, storytelling and retention.
+            </p>
+        </div>
+
+        <div class="service">
+            <div class="service-number">02</div>
+            <h3>Content Editing</h3>
+            <p>
+                Dynamic cuts, subtitles, sound design and
+                visual rhythm for digital content.
+            </p>
+        </div>
+
+        <div class="service">
+            <div class="service-number">03</div>
+            <h3>Creative Direction</h3>
+            <p>
+                Visual concepts, editing style and storytelling
+                aligned with your brand identity.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="contact-star">✦</div>
+
+    <div class="section-label">04 — Let's Create</div>
+
+    <h2>Make it memorable.</h2>
+
+    <p>
+        Have a project in mind?
+        <br>
+        Let's turn your vision into something extraordinary.
+    </p>
+
+    <!-- TROQUE O LINK PELO SEU INSTAGRAM -->
+    <a
+        href="https://www.instagram.com/star_studioo/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-button"
+    >
+        Start a project &nbsp; ↗
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div>© 2026 <span>STAR STUDIO</span></div>
+    <div>CREATED WITH INTENTION ✦</div>
+    <div>INDEPENDENT CREATIVE STUDIO</div>
+</footer>
+
+<script>
+// VIDEO PLAYER
+
+const cards = document.querySelectorAll('.video-card');
+
+cards.forEach(card => {
+    const video = card.querySelector('video');
+
+    card.addEventListener('click', async () => {
+
+        // Pause all other videos
+        document.querySelectorAll('.video-card video').forEach(other => {
+            if (other !== video) {
+                other.pause();
+                other.closest('.video-card').classList.remove('playing');
+            }
+        });
+
+        if (video.paused) {
+            try {
+                await video.play();
+                card.classList.add('playing');
+            } catch (error) {
+                console.log('Não foi possível reproduzir o vídeo:', error);
+            }
+        } else {
+            video.pause();
+            card.classList.remove('playing');
+        }
+    });
+
+    video.addEventListener('ended', () => {
+        card.classList.remove('playing');
+    });
+});
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
